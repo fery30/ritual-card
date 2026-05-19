@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Cloudflare Pages: set build output directory ke folder `out`
+  output: process.env.CF_PAGES === "1" ? "export" : undefined,
+  images: {
+    unoptimized: true,
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

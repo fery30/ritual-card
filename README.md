@@ -63,22 +63,37 @@ NEXT_PUBLIC_CONTRACT_ADDRESS=0x...
 
 Tambahkan network di MetaMask: **Ritual**, symbol **RITUAL**.
 
-## Deploy website (Vercel — disarankan)
+## Deploy website
 
-Repo ini adalah **Next.js**, bukan situs HTML statis. **GitHub Pages saja tidak cukup** tanpa konfigurasi khusus.
+### Cloudflare Pages (yang Anda pakai)
 
-1. Buka [vercel.com](https://vercel.com) → login dengan GitHub
-2. **Add New Project** → import `fery30/ritual-card`
-3. Framework: **Next.js** (otomatis)
-4. Environment (opsional): `NEXT_PUBLIC_CONTRACT_ADDRESS` = alamat kontrak setelah deploy
-5. Klik **Deploy**
+Di dashboard **Cloudflare Pages** → project `ritual-card`:
 
-URL live biasanya: `https://ritual-card.vercel.app` atau `https://ritual-card-xxx.vercel.app`
+| Setting | Nilai |
+|---------|--------|
+| Build command | `CF_PAGES=1 npm run build` |
+| Build output directory | `out` |
+| Node version | 20 |
 
-Jika domain tidak bisa dibuka:
-- Cek **Deployments** di Vercel → pastikan status **Ready** (bukan Error)
-- Build error umum sudah diperbaiki di commit terbaru (`BigInt` / TypeScript target)
-- Redeploy: Deployments → ⋮ → **Redeploy**
+Environment variables (opsional):
+- `CF_PAGES` = `1`
+- `NEXT_PUBLIC_CONTRACT_ADDRESS` = alamat kontrak
+
+Setelah deploy sukses, URL production: `https://ritual-card.pages.dev`  
+Preview per branch: `https://<branch>.ritual-card.pages.dev`
+
+**Domain tidak bisa dibuka?** Penyebab umum:
+1. Build **gagal** (sudah diperbaiki: error `BigInt` / `ES2017`) — cek **Deployments → View build log**
+2. Output directory salah — harus **`out`**, bukan `.next`
+3. Custom domain — tambah CNAME di DNS ke `ritual-card.pages.dev`, tunggu propagasi DNS (hingga 24 jam)
+
+### Railway
+
+File `railway.toml` sudah disertakan. Setelah deploy sukses, buka domain dari tab **Settings → Networking** di Railway (bukan URL GitHub).
+
+### Vercel (alternatif)
+
+Import repo → Framework **Next.js** → Deploy. Tidak perlu `CF_PAGES`.
 
 ## Repo
 
