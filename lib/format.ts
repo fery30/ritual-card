@@ -1,5 +1,5 @@
 export function formatMemberSince(timestamp: bigint): string {
-  if (timestamp === 0n) return "—";
+  if (timestamp === BigInt(0)) return "—";
   const date = new Date(Number(timestamp) * 1000);
   return date.toLocaleDateString("id-ID", {
     day: "numeric",
